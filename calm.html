@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CALM Estética e Bem-Estar - Harmonização Facial Rio de Janeiro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Section */
+        .hero {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="%23d4af37" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="%23d4af37" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo {
+            width: 150px;
+            height: auto;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #d4af37, #f4e7a1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            font-weight: 300;
+            color: #e0e0e0;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        .cta-primary {
+            display: inline-block;
+            background: linear-gradient(45deg, #d4af37, #f4e7a1);
+            color: #1a1a1a;
+            padding: 18px 40px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .cta-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+            background: linear-gradient(45deg, #f4e7a1, #d4af37);
+        }
+
+        /* Clinic Image Section */
+        .clinic-showcase {
+            padding: 80px 0;
+            background: #f8f8f8;
+        }
+
+        .clinic-image {
+            width: 100%;
+            max-width: 800px;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            margin: 0 auto;
+            display: block;
+            transition: transform 0.3s ease;
+            border: 3px solid #d4af37;
+        }
+
+        .clinic-image:hover {
+            transform: scale(1.02);
+        }
+
+        /* Services Section */
+        .services {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .services h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 20px;
+            color: #1a1a1a;
+            position: relative;
+        }
+
+        .services-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 60px;
+        }
+
+        .services h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(45deg, #d4af37, #f4e7a1);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 30px 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(45deg, #d4af37, #f4e7a1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+            border-color: #d4af37;
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            display: block;
+            color: #d4af37;
+        }
+
+        .service-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #1a1a1a;
+        }
+
+        .service-card p {
+            color: #666;
+            line-height: 1.5;
+            font-size: 0.9rem;
+        }
+
+        /* Doctors Section */
+        .doctors {
+            padding: 80px 0;
+            background: #f8f8f8;
+        }
+
+        .doctors h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 20px;
+            color: #1a1a1a;
+            position: relative;
+        }
+
+        .doctors-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 60px;
+        }
+
+        .doctors h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(45deg, #d4af37, #f4e7a1);
+        }
+
+        .doctors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .doctor-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .doctor-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(45deg, #d4af37, #f4e7a1);
+        }
+
+        .doctor-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+            border-color: #d4af37;
+        }
+
+        .doctor-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            background: linear-gradient(45deg, #d4af37, #f4e7a1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: #1a1a1a;
+        }
+
+        .doctor-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: #1a1a1a;
+        }
+
+        .doctor-specialty {
+            color: #d4af37;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .doctor-schedule {
+            background: #f8f8f8;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .doctor-schedule h4 {
+            font-size: 0.9rem;
+            color: #1a1a1a;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .doctor-schedule p {
+            color: #666;
+            font-size: 0.85rem;
+            line-height: 1.4;
+        }
+
+        .doctor-bio {
+            color: #666;
+            line-height: 1.5;
+            font-size: 0.9rem;
+        }
+
+        /* Benefits Section */
+        .benefits {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .benefits h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 60px;
+            color: #1a1a1a;
+            position: relative;
+        }
+
+        .benefits h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(45deg, #d4af37, #f4e7a1);
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .benefit-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .benefit-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(45deg, #d4af37, #f4e7a1);
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+            border-color: #d4af37;
+        }
+
+        .benefit-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: block;
+            color: #d4af37;
+        }
+
+        .benefit-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: #1a1a1a;
+        }
+
+        .benefit-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain2" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="%23d4af37" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="%23d4af37" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain2)"/></svg>');
+            z-index: 1;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-section h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #d4af37, #f4e7a1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            color: #e0e0e0;
+        }
+
+        .cta-secondary {
+            display: inline-block;
+            background: linear-gradient(45deg, #d4af37, #f4e7a1);
+            color: #1a1a1a;
+            padding: 20px 50px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .cta-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+            background: linear-gradient(45deg, #f4e7a1, #d4af37);
+        }
+
+        /* Footer */
+        .footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 60px 0 30px;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #d4af37;
+        }
+
+        .footer-section p {
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #333;
+            padding-top: 30px;
+            color: #999;
+        }
+
+        .footer-logo {
+            width: 120px;
+            height: auto;
+            margin-bottom: 20px;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .benefits h2,
+            .cta-section h2,
+            .services h2,
+            .doctors h2 {
+                font-size: 2rem;
+            }
+            
+            .container {
+                padding: 0 15px;
+            }
+            
+            .hero {
+                padding: 80px 0;
+            }
+            
+            .benefits,
+            .clinic-showcase,
+            .cta-section,
+            .services,
+            .doctors {
+                padding: 60px 0;
+            }
+
+            .logo {
+                width: 120px;
+            }
+
+            .services-grid,
+            .doctors-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .cta-primary,
+            .cta-secondary {
+                padding: 15px 30px;
+                font-size: 1rem;
+            }
+            
+            .benefit-card,
+            .service-card,
+            .doctor-card {
+                padding: 30px 20px;
+            }
+
+            .logo {
+                width: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <img src="/home/ubuntu/upload/pasted_file_d4M0dF_image.png" alt="CALM Estética e Bem-Estar" class="logo">
+                <h1>Harmonização Facial Natural</h1>
+                <p>Realce sua beleza natural com alta tecnologia e resultados personalizados no Rio de Janeiro</p>
+                <a href="#contato" class="cta-primary">Agende sua Avaliação Gratuita</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Clinic Showcase -->
+    <section class="clinic-showcase">
+        <div class="container">
+            <img src="/home/ubuntu/upload/search_images/3IWjHuZxOrBx.jpg" alt="CALM Estética - Clínica Moderna" class="clinic-image">
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services">
+        <div class="container">
+            <h2>Nossos Serviços</h2>
+            <p class="services-subtitle">Tratamentos completos para realçar sua beleza natural</p>
+            <div class="services-grid">
+                <div class="service-card">
+                    <span class="service-icon">✨</span>
+                    <h3>Harmonização Facial</h3>
+                    <p>Preenchimento labial, contorno facial, rinomodelação e tratamentos para realçar sua beleza natural.</p>
+                </div>
+                <div class="service-card">
+                    <span class="service-icon">💎</span>
+                    <h3>Botox</h3>
+                    <p>Aplicação de toxina botulínica para suavizar rugas e linhas de expressão, proporcionando um aspecto rejuvenescido.</p>
+                </div>
+                <div class="service-card">
+                    <span class="service-icon">🌟</span>
+                    <h3>Preenchimento</h3>
+                    <p>Ácido hialurônico para volume e definição em lábios, maçãs do rosto e outras áreas faciais.</p>
+                </div>
+                <div class="service-card">
+                    <span class="service-icon">🔥</span>
+                    <h3>Depilação a Laser</h3>
+                    <p>Remoção definitiva de pelos com tecnologia avançada, segura e eficaz para todas as áreas do corpo.</p>
+                </div>
+                <div class="service-card">
+                    <span class="service-icon">💆‍♀️</span>
+                    <h3>Tratamentos Faciais</h3>
+                    <p>Limpeza de pele, peeling, hidratação profunda e outros cuidados para manter sua pele saudável.</p>
+                </div>
+                <div class="service-card">
+                    <span class="service-icon">🏃‍♀️</span>
+                    <h3>Tratamentos Corporais</h3>
+                    <p>Modelagem corporal, drenagem linfática e procedimentos para melhorar o contorno do corpo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doctors Section -->
+    <section class="doctors">
+        <div class="container">
+            <h2>Nossa Equipe</h2>
+            <p class="doctors-subtitle">Profissionais especializados para cuidar da sua beleza</p>
+            <div class="doctors-grid">
+                <div class="doctor-card">
+                    <div class="doctor-photo">👨‍⚕️</div>
+                    <h3>Dr. Carlos Silva</h3>
+                    <p class="doctor-specialty">Harmonização Facial</p>
+                    <div class="doctor-schedule">
+                        <h4>📅 Horários de Atendimento:</h4>
+                        <p>Segunda a Quarta: 9h às 17h<br>Sexta: 9h às 15h</p>
+                    </div>
+                    <p class="doctor-bio">Especialista em harmonização facial com mais de 8 anos de experiência. Formado pela UFRJ com especialização em dermatologia estética.</p>
+                </div>
+                <div class="doctor-card">
+                    <div class="doctor-photo">👩‍⚕️</div>
+                    <h3>Dra. Ana Santos</h3>
+                    <p class="doctor-specialty">Depilação & Tratamentos Corporais</p>
+                    <div class="doctor-schedule">
+                        <h4>📅 Horários de Atendimento:</h4>
+                        <p>Terça a Quinta: 10h às 18h<br>Sábado: 9h às 14h</p>
+                    </div>
+                    <p class="doctor-bio">Especialista em depilação a laser e tratamentos corporais. Certificada em tecnologias avançadas de estética corporal.</p>
+                </div>
+                <div class="doctor-card">
+                    <div class="doctor-photo">👨‍⚕️</div>
+                    <h3>Dr. Rafael Costa</h3>
+                    <p class="doctor-specialty">Tratamentos Faciais</p>
+                    <div class="doctor-schedule">
+                        <h4>📅 Horários de Atendimento:</h4>
+                        <p>Segunda e Quarta: 14h às 20h<br>Quinta e Sexta: 9h às 17h</p>
+                    </div>
+                    <p class="doctor-bio">Dermatologista com foco em tratamentos faciais e cuidados com a pele. Membro da Sociedade Brasileira de Dermatologia.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits">
+        <div class="container">
+            <h2>Por que escolher a CALM Estética?</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <span class="benefit-icon">⚡</span>
+                    <h3>Alta Tecnologia</h3>
+                    <p>Equipamentos de última geração e técnicas avançadas para garantir os melhores resultados em harmonização facial e corporal.</p>
+                </div>
+                <div class="benefit-card">
+                    <span class="benefit-icon">🎯</span>
+                    <h3>Resultados Personalizados</h3>
+                    <p>Cada tratamento é desenvolvido especificamente para você, respeitando suas características únicas e objetivos estéticos.</p>
+                </div>
+                <div class="benefit-card">
+                    <span class="benefit-icon">📍</span>
+                    <h3>Localização Privilegiada</h3>
+                    <p>Zona Sul, ao lado do metrô Largo do Machado, facilitando seu acesso aos nossos tratamentos de excelência.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="contato">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Pronto para transformar sua autoestima?</h2>
+                <p>Agende agora sua avaliação gratuita e descubra como nossos tratamentos podem realçar sua beleza natural</p>
+                <a href="https://wa.me/5521999999999?text=Olá,%20quero%20agendar%20minha%20avaliação%20gratuita%20na%20CALM%20Estética!" class="cta-secondary">
+                    📱 Agendar pelo WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <img src="/home/ubuntu/upload/pasted_file_d4M0dF_image.png" alt="CALM Estética" class="footer-logo">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>📍 Localização</h3>
+                    <p>Rua do Catete 311, ao lado do Metrô<br>Largo do Machado - Rio de Janeiro<br>CEP: 22220-001</p>
+                </div>
+                <div class="footer-section">
+                    <h3>📞 Contato</h3>
+                    <p>WhatsApp: (21) 99999-9999<br>Email: contato@calmestetica.com.br<br>Instagram: @calm_estetica</p>
+                </div>
+                <div class="footer-section">
+                    <h3>🕒 Horário de Funcionamento</h3>
+                    <p>Segunda a Sexta: 9h às 18h<br>Sábado: 9h às 14h<br>Domingo: Fechado</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 CALM Estética e Bem-Estar. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
+
